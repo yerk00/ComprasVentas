@@ -1,0 +1,6 @@
+Controladores si se tiene muchos endpoints
+controladores estructura organizada
+
+record inmutable para recibir datos de entrada
+
+bidireccionalidad

@@ -1,0 +1,55 @@
+# =========================
+# .NET build artifacts
+# =========================
+bin/
+obj/
+
+# =========================
+# IDE / Editor files
+# =========================
+.vs/
+.vscode/
+.idea/
+
+*.user
+*.suo
+*.rsuser
+*.userosscache
+*.sln.docstates
+
+# =========================
+# Logs / temporary files
+# =========================
+*.log
+logs/
+*.tmp
+*.temp
+
+# =========================
+# Test / coverage outputs
+# =========================
+TestResults/
+coverage/
+
+# =========================
+# Publish outputs
+# =========================
+publish/
+*.publishsettings
+Properties/PublishProfiles/*.pubxml.user
+
+# =========================
+# Local environment / secrets
+# =========================
+.env
+.env.*
+secrets.json
+appsettings.Local.json
+appsettings.*.Local.json
+appsettings.*.local.json
+
+# =========================
+# OS files
+# =========================
+.DS_Store
+Thumbs.db

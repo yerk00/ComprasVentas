@@ -21,5 +21,4 @@ public class Producto
     public bool Estado { get; set; }
 
     public Categoria? Categoria { get; set; }
-
 }

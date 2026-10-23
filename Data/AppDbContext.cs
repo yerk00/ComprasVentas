@@ -12,30 +12,29 @@ public class AppDbContext : DbContext
     public DbSet<Categoria> Categorias { get; set; }
 
     public DbSet<Producto> Productos { get; set; }
-    
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        base.OnModelCreating(modelBuilder);
-
-        // Configuración adicional del modelo (si es necesario)
-        modelBuilder.Entity<Categoria>(e =>
+        // Configuración adicional de las (entidades == modelos) si es necesario
+        modelBuilder.Entity<Categoria>(e=>
         {
-            e.HasKey(c => c.Id);
-            e.Property(c => c.Nombre).IsRequired().HasMaxLength(100);
-            e.Property(c => c.Descripcion).HasMaxLength(200);
+            e.Property(c=>c.Id).ValueGeneratedOnAdd();
+            e.Property(c=>c.Nombre).IsRequired().HasMaxLength(50);
+            e.Property(c=>c.Descripcion).HasMaxLength(200);
+            
+            e.HasIndex(c => c.Nombre).IsUnique();
         });
-
-        modelBuilder.Entity<Producto>(e =>
+        
+        modelBuilder.Entity<Producto>(e=>
         {
-            e.HasKey(p => p.Id);
-            e.Property(p => p.Nombre).IsRequired().HasMaxLength(100);
-            e.Property(p => p.Descripcion).HasMaxLength(200);
-            e.Property(p => p.UnidadMedida).HasMaxLength(50);
-            e.Property(p => p.Marca).HasMaxLength(100);
-            e.Property(p => p.PrecioVentaActual).HasPrecision(18, 2);
+            e.Property(p=>p.Nombre).IsRequired();
+            e.Property(p=>p.Descripcion).HasMaxLength(500);
+            e.Property(p=>p.UnidadMedida).HasMaxLength(20);
+            e.Property(p=>p.Marca).HasMaxLength(50);
+            e.Property(p=>p.PrecioVentaActual).IsRequired().HasPrecision(18,2);
+            e.Property(p=>p.Estado).HasDefaultValue(true);
             e.HasOne(p=>p.Categoria);
-        });
+        }); 
     }
-
 
 }

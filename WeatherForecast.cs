@@ -1,5 +1,3 @@
-// el modelo
-
 namespace ComprasVentas;
 
 public class WeatherForecast

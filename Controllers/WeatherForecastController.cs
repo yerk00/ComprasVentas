@@ -1,6 +1,3 @@
-// configuracion para exponer nuestro servicios afuera
-
-
 using Microsoft.AspNetCore.Mvc;
 
 namespace ComprasVentas.Controllers;
@@ -9,6 +6,7 @@ namespace ComprasVentas.Controllers;
 [Route("[controller]")]
 public class WeatherForecastController : ControllerBase
 {
+    //TODO add more methods aaa
     private static readonly string[] Summaries =
     [
         "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
